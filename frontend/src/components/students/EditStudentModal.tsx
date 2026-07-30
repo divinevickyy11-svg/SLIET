@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import type { Student } from "../../types/Student";
 import { useStudents } from "../../context/StudentContext";
 
@@ -41,7 +42,12 @@ function EditStudentModal({
       !course.trim() ||
       !batch.trim()
     ) {
-      alert("Please fill all fields.");
+      toast.error("Please fill all fields.");
+      return;
+    }
+
+    if (!/^\d{10}$/.test(mobile)) {
+      toast.error("Please enter a valid 10-digit mobile number.");
       return;
     }
 
@@ -53,6 +59,8 @@ function EditStudentModal({
       course: course.trim(),
       batch: batch.trim(),
     });
+
+    toast.success("Student updated successfully.");
 
     onClose();
   };
@@ -66,6 +74,7 @@ function EditStudentModal({
           </h2>
 
           <button
+            type="button"
             onClick={onClose}
             className="text-2xl text-slate-400 hover:text-white"
           >
@@ -86,10 +95,10 @@ function EditStudentModal({
             type="text"
             placeholder="Mobile Number"
             value={mobile}
+            maxLength={10}
             onChange={(e) =>
               setMobile(e.target.value.replace(/\D/g, ""))
             }
-            maxLength={10}
             className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-yellow-500"
           />
 
@@ -120,6 +129,7 @@ function EditStudentModal({
 
         <div className="mt-8 flex justify-end gap-3">
           <button
+            type="button"
             onClick={onClose}
             className="rounded-xl bg-slate-700 px-5 py-3 text-white hover:bg-slate-600"
           >
@@ -127,6 +137,7 @@ function EditStudentModal({
           </button>
 
           <button
+            type="button"
             onClick={handleSave}
             className="rounded-xl bg-yellow-500 px-5 py-3 font-semibold text-black hover:bg-yellow-400"
           >

@@ -5,6 +5,7 @@ import RecentActivity from "../components/dashboard/RecentActivity";
 
 import { useStudents } from "../context/StudentContext";
 import { useTrainers } from "../context/TrainerContext";
+import { useCourses } from "../context/CourseContext";
 
 import {
   FaUserGraduate,
@@ -16,6 +17,7 @@ import {
 function Dashboard() {
   const { students } = useStudents();
   const { trainers } = useTrainers();
+  const { courses } = useCourses();
 
   return (
     <DashboardLayout>
@@ -49,7 +51,7 @@ function Dashboard() {
 
           <StatCard
             title="Courses"
-            value="0"
+            value={courses.length.toString()}
             icon={<FaBook />}
           />
         </div>

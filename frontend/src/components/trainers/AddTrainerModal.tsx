@@ -1,4 +1,6 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
+
 import { useTrainers } from "../../context/TrainerContext";
 
 interface AddTrainerModalProps {
@@ -36,12 +38,12 @@ function AddTrainerModal({
       !subject.trim() ||
       !experience.trim()
     ) {
-      alert("Please fill all fields.");
+      toast.error("Please fill all fields.");
       return;
     }
 
     if (!/^\d{10}$/.test(mobile)) {
-      alert("Please enter a valid 10-digit mobile number.");
+      toast.error("Please enter a valid 10-digit mobile number.");
       return;
     }
 
@@ -53,6 +55,8 @@ function AddTrainerModal({
       experience: experience.trim(),
     });
 
+    toast.success("Trainer added successfully.");
+
     resetForm();
     onClose();
   };
@@ -60,7 +64,6 @@ function AddTrainerModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
       <div className="w-full max-w-2xl rounded-2xl border border-slate-700 bg-slate-900 p-8">
-
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-2xl font-bold text-white">
             Add Trainer
@@ -79,7 +82,6 @@ function AddTrainerModal({
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-
           <input
             type="text"
             placeholder="Trainer Name"
@@ -122,11 +124,9 @@ function AddTrainerModal({
             onChange={(e) => setExperience(e.target.value)}
             className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-yellow-500 md:col-span-2"
           />
-
         </div>
 
         <div className="mt-8 flex justify-end gap-3">
-
           <button
             type="button"
             onClick={() => {
@@ -145,9 +145,7 @@ function AddTrainerModal({
           >
             Save Trainer
           </button>
-
         </div>
-
       </div>
     </div>
   );

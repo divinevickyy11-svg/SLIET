@@ -1,11 +1,19 @@
+import type { Student } from "../../types/Student";
+
 import { useStudents } from "../../context/StudentContext";
 import StudentRow from "./StudentRow";
 
 interface StudentTableProps {
   search: string;
+  onEdit: (student: Student) => void;
+  onDelete: (student: Student) => void;
 }
 
-function StudentTable({ search }: StudentTableProps) {
+function StudentTable({
+  search,
+  onEdit,
+  onDelete,
+}: StudentTableProps) {
   const { students } = useStudents();
 
   const filteredStudents = students.filter((student) => {
@@ -27,24 +35,31 @@ function StudentTable({ search }: StudentTableProps) {
               <th className="px-4 py-4 text-left font-semibold">
                 Student ID
               </th>
+
               <th className="px-4 py-4 text-left font-semibold">
                 Name
               </th>
+
               <th className="px-4 py-4 text-left font-semibold">
                 Mobile
               </th>
+
               <th className="px-4 py-4 text-left font-semibold">
                 Email
               </th>
+
               <th className="px-4 py-4 text-left font-semibold">
                 Course
               </th>
+
               <th className="px-4 py-4 text-left font-semibold">
                 Batch
               </th>
+
               <th className="px-4 py-4 text-left font-semibold">
                 Status
               </th>
+
               <th className="px-4 py-4 text-center font-semibold">
                 Actions
               </th>
@@ -57,6 +72,8 @@ function StudentTable({ search }: StudentTableProps) {
                 <StudentRow
                   key={student.id}
                   student={student}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
                 />
               ))
             ) : (

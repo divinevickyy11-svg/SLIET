@@ -1,11 +1,18 @@
 import { useTrainers } from "../../context/TrainerContext";
+import type { Trainer } from "../../types/Trainer";
 import TrainerRow from "./TrainerRow";
 
 interface TrainerTableProps {
   search: string;
+  onEdit: (trainer: Trainer) => void;
+  onDelete: (trainer: Trainer) => void;
 }
 
-function TrainerTable({ search }: TrainerTableProps) {
+function TrainerTable({
+  search,
+  onEdit,
+  onDelete,
+}: TrainerTableProps) {
   const { trainers } = useTrainers();
 
   const filteredTrainers = trainers.filter((trainer) => {
@@ -58,6 +65,8 @@ function TrainerTable({ search }: TrainerTableProps) {
                 <TrainerRow
                   key={trainer.id}
                   trainer={trainer}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
                 />
               ))
             ) : (

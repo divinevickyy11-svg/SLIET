@@ -2,9 +2,15 @@ import type { Trainer } from "../../types/Trainer";
 
 interface TrainerRowProps {
   trainer: Trainer;
+  onEdit: (trainer: Trainer) => void;
+  onDelete: (trainer: Trainer) => void;
 }
 
-function TrainerRow({ trainer }: TrainerRowProps) {
+function TrainerRow({
+  trainer,
+  onEdit,
+  onDelete,
+}: TrainerRowProps) {
   return (
     <tr className="border-b border-slate-700 transition hover:bg-slate-800/50">
       <td className="px-4 py-4 font-medium text-slate-300">
@@ -47,6 +53,7 @@ function TrainerRow({ trainer }: TrainerRowProps) {
         <div className="flex items-center justify-center gap-2">
           <button
             type="button"
+            onClick={() => onEdit(trainer)}
             className="rounded-lg bg-yellow-500 px-3 py-2 text-sm font-semibold text-black transition hover:bg-yellow-400"
           >
             Edit
@@ -54,6 +61,7 @@ function TrainerRow({ trainer }: TrainerRowProps) {
 
           <button
             type="button"
+            onClick={() => onDelete(trainer)}
             className="rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-red-500"
           >
             Delete

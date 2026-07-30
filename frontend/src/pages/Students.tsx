@@ -1,12 +1,48 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
+
+import type { Student } from "../types/Student";
 
 import DashboardLayout from "../layouts/DashboardLayout";
 import StudentTable from "../components/students/StudentTable";
 import AddStudentModal from "../components/students/AddStudentModal";
+import EditStudentModal from "../components/students/EditStudentModal";
+import ConfirmationModal from "../components/common/ConfirmationModal";
+
+import { useStudents } from "../context/StudentContext";
 
 function Students() {
+  const { deleteStudent } = useStudents();
+
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+
+  const [selectedStudent, setSelectedStudent] =
+    useState<Student | null>(null);
+
+  const [studentToDelete, setStudentToDelete] =
+    useState<Student | null>(null);
+
   const [search, setSearch] = useState("");
+
+  const handleEdit = (student: Student) => {
+    setSelectedStudent(student);
+    setIsEditModalOpen(true);
+  };
+
+  const handleDelete = (student: Student) => {
+    setStudentToDelete(student);
+  };
+
+  const confirmDelete = () => {
+    if (studentToDelete) {
+      deleteStudent(studentToDelete.id);
+
+      toast.success("Student deleted successfully.");
+
+      setStudentToDelete(null);
+    }
+  };
 
   return (
     <DashboardLayout>
@@ -44,12 +80,41 @@ function Students() {
         </div>
 
         {/* Student Table */}
-        <StudentTable search={search} />
+        <StudentTable
+          search={search}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
 
-        {/* Add Student Modal */}
+        {/* Add Student */}
         <AddStudentModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
+        />
+
+        {/* Edit Student */}
+        <EditStudentModal
+          isOpen={isEditModalOpen}
+          onClose={() => {
+            setIsEditModalOpen(false);
+            setSelectedStudent(null);
+          }}
+          student={selectedStudent}
+        />
+
+        {/* Delete Confirmation */}
+        <ConfirmationModal
+          isOpen={studentToDelete !== null}
+          title="Delete Student"
+          message={
+            studentToDelete
+              ? `Are you sure you want to delete "${studentToDelete.name}"?`
+              : ""
+          }
+          confirmText="Delete"
+          cancelText="Cancel"
+          onConfirm={confirmDelete}
+          onCancel={() => setStudentToDelete(null)}
         />
       </div>
     </DashboardLayout>
